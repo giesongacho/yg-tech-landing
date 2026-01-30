@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub Store - Computers, Piso WiFi & IT Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-orange: #f97316;
+            --dark-gray: #1f2937;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e40af 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            text-align: left;
+            list-style: none;
+        }
+
+        .service-card li:before {
+            content: "✓ ";
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        /* Products Section */
+        #products {
+            background: var(--light-gray);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Piso WiFi Packages */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            border: 3px solid var(--primary-blue);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .package-card.featured {
+            border-color: var(--primary-orange);
+            position: relative;
+            transform: scale(1.05);
+        }
+
+        .package-badge {
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+        }
+
+        .package-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .package-price {
+            font-size: 2.5rem;
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .package-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .package-features li:before {
+            content: "✓ ";
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Why Choose Us */
+        #why-choose-us {
+            background: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #4b5563;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .testimonial-rating {
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Location */
+        #location {
+            background: var(--light-gray);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-info {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .location-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .location-item {
+            margin: 1rem 0;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .location-icon {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+        }
+
+        .map-placeholder {
+            background: #dbeafe;
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        /* Contact Form */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            padding: 0.3rem 0;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            opacity: 0.8;
+        }
+
+        /* Floating Contact Button */
+        .floating-contact {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .messenger-btn {
+            background: #0084ff;
+        }
+
+        .viber-btn {
+            background: #7360f2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .package-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🖥️ TechHub Store</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#pisowifi">Piso WiFi</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Quality Computers, Affordable Prices!</h1>
+            <p>Your One-Stop Shop for Computers, Piso WiFi, and IT Products. We offer quality products, expert service, and unbeatable prices.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Contact Us Now</a>
+                <a href="#pisowifi" class="btn btn-secondary">Start Piso WiFi Business</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Computers</h3>
+                    <ul>
+                        <li>Desktop PC (Gaming, Office, School)</li>
+                        <li>Laptop Sales</li>
+                        <li>Custom PC Build & Assembly</li>
+                        <li>PC Upgrades</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <h3>Piso WiFi</h3>
+                    <ul>
+                        <li>Piso WiFi Vending Machines</li>
+                        <li>Complete Setup & Installation</li>
+                        <li>Business Packages</li>
+                        <li>Technical Support</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🖱️</div>
+                    <h3>IT Products</h3>
+                    <ul>
+                        <li>Computer Accessories</li>
+                        <li>Networking Equipment</li>
+                        <li>Printers & Supplies</li>
+                        <li>CCTV Systems</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Repair Services</h3>
+                    <ul>
+                        <li>Computer Repair</li>
+                        <li>Laptop Repair</li>
+                        <li>Phone Repair</li>
+                        <li>Software Installation</li>
+                        <li>Data Recovery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🖥️</div>
+                    <div class="product-info">
+                        <h3>Gaming Desktop PC</h3>
+                        <p>High-performance gaming setup with latest graphics card</p>
+                        <div class="product-price">₱35,000</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💻</div>
+                    <div class="product-info">
+                        <h3>Office Laptop</h3>
+                        <p>Perfect for work, school, and everyday use</p>
+                        <div class="product-price">₱18,000</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">📡</div>
+                    <div class="product-info">
+                        <h3>Piso WiFi Machine</h3>
+                        <p>Complete package ready for business</p>
+                        <div class="product-price">₱8,500</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🖨️</div>
+                    <div class="product-info">
+                        <h3>All-in-One Printer</h3>
+                        <p>Print, scan, and copy with WiFi connectivity</p>
+                        <div class="product-price">₱6,500</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">📹</div>
+                    <div class="product-info">
+                        <h3>CCTV Package</h3>
+                        <p>4-camera security system with installation</p>
+                        <div class="product-price">₱12,000</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">⌨️</div>
+                    <div class="product-info">
+                        <h3>Gaming Peripherals Set</h3>
+                        <p>RGB keyboard, mouse, and headset bundle</p>
+                        <div class="product-price">₱3,500</div>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Piso WiFi Packages -->
+    <section id="pisowifi">
+        <div class="container">
+            <h2 class="section-title">Piso WiFi Business Packages</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Start Your Piso WiFi Business Today! Low investment, high returns!</p>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>Basic Package</h3>
+                    <div class="package-price">₱8,500</div>
+                    <ul class="package-features">
+                        <li>Piso WiFi Vendo Machine</li>
+                        <li>Basic Router</li>
+                        <li>Coin Slot System</li>
+                        <li>Free Installation</li>
+                        <li>1 Month Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="package-card featured">
+                    <div class="package-badge">POPULAR</div>
+                    <h3>Business Package</h3>
+                    <div class="package-price">₱15,000</div>
+                    <ul class="package-features">
+                        <li>Premium Vendo Machine</li>
+                        <li>High-Speed Router</li>
+                        <li>Advanced Coin System</li>
+                        <li>Voucher Printing</li>
+                        <li>Remote Monitoring</li>
+                        <li>Free Installation & Training</li>
+                        <li>3 Months Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="package-card">
+                    <h3>Premium Package</h3>
+                    <div class="package-price">₱25,000</div>
+                    <ul class="package-features">
+                        <li>Professional Vendo Setup</li>
+                        <li>Enterprise Router</li>
+                        <li>Multi-Coin System</li>
+                        <li>Voucher + Code System</li>
+                        <li>Mobile App Control</li>
+                        <li>Data Analytics</li>
+                        <li>Free Installation & Training</li>
+                        <li>6 Months Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable Prices</h3>
+                    <p>Best prices in town with flexible payment options</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <h3>Quality Products</h3>
+                    <p>100% genuine and tested products from trusted brands</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Warranty Included</h3>
+                    <p>All products come with warranty and after-sales support</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Service</h3>
+                    <p>Quick installation and efficient repair services</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👨‍💼</div>
+                    <h3>Expert Technicians</h3>
+                    <p>Experienced and certified IT professionals</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Always available to help with your IT needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best computer shop in town! Got my gaming PC here at a great price. The staff was very helpful and knowledgeable."</p>
+                    <p class="testimonial-author">- Mark Santos</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Started my Piso WiFi business with their help. Now earning ₱500-800 daily! Highly recommended!"</p>
+                    <p class="testimonial-author">- Maria Cruz</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Fast and reliable repair service. They fixed my laptop in just 2 hours. Very professional!"</p>
+                    <p class="testimonial-author">- John Reyes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section id="location">
+        <div class="container">
+            <h2 class="section-title">Visit Our Store</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Store Information</h3>
+                    <div class="location-item">
+                        <span class="location-icon">📍</span>
+                        <div>
+                            <strong>Address:</strong><br>
+                            123 Main Street, Barangay Center<br>
+                            City, Province 1234
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon">📞</span>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +63 912 345 6789
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon">⏰</span>
+                        <div>
+                            <strong>Store Hours:</strong><br>
+                            Monday - Saturday: 9:00 AM - 7:00 PM<br>
+                            Sunday: 10:00 AM - 5:00 PM
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon">📱</span>
+                        <div>
+                            <strong>Social Media:</strong><br>
+                            Facebook: fb.com/TechHubStore<br>
+                            Viber: +63 912 345 6789
+                        </div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    🗺️
+                    <div style="font-size: 1rem; margin-top: 1rem;">
+                        <a href="https://maps.google.com" target="_blank" style="color: var(--primary-blue);">View on Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Have questions? Send us a message and we'll get back to you soon!</p>
+            <div class="contact-content">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service" style="width: 100%; padding: 0.8rem; border: 2px solid #e5e7eb; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Select a service...</option>
+                            <option value="computers">Computers</option>
+                            <option value="pisowifi">Piso WiFi</option>
+                            <option value="it-products">IT Products</option>
+                            <option value="repair">Repair Services</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TechHub Store</h3>
+                <p>Your trusted partner for computers, Piso WiFi, and IT solutions.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Messenger">💬</a>
+                    <a href="#" title="Viber">📞</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#pisowifi">Piso WiFi</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Computer Sales</a></li>
+                    <li><a href="#services">Piso WiFi Setup</a></li>
+                    <li><a href="#services">IT Products</a></li>
+                    <li><a href="#services">Repair Services</a></li>
+                    <li><a href="#services">CCTV Installation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Main Street, City</p>
+                <p>📞 +63 912 345 6789</p>
+                <p>📧 info@techhubstore.com</p>
+                <p>⏰ Mon-Sat: 9AM-7PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TechHub Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Buttons -->
+    <div class="floating-contact">
+        <a href="https://m.me/YourPageName" class="float-btn messenger-btn" title="Chat on Messenger">💬</a>
+        <a href="viber://chat?number=639123456789" class="float-btn viber-btn" title="Chat on Viber">📞</a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            // Show success message (you can customize this)
+            alert('Thank you for your message! We will contact you soon.');
+
+            // Reset form
+            contactForm.reset();
+
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', formData);
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.service-card, .product-card, .package-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
