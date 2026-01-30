@@ -130,24 +130,109 @@ In src/index.css:
 - **Tablet:** 640px - 1024px (md, lg)
 - **Desktop:** > 1024px (xl, 2xl)
 
-## Component Structure
+## Project Structure (Full Stack)
+
 ```
-src/
-├── components/
-│   ├── Navbar.jsx          - Sticky navigation with mobile menu
-│   ├── Hero.jsx            - Gradient hero with animated elements
-│   ├── Services.jsx        - Modern service cards with hover effects
-│   ├── Products.jsx        - Product showcase with pricing
-│   ├── PisoWifi.jsx        - Package comparison cards
-│   ├── WhyChooseUs.jsx     - Feature highlights
-│   ├── Testimonials.jsx    - Customer reviews
-│   ├── Location.jsx        - Store information and map
-│   ├── Contact.jsx         - Contact form with validation
-│   ├── Footer.jsx          - Footer links and social media
-│   └── FloatingButtons.jsx - Fixed messenger/viber buttons
-├── App.jsx                 - Main app component
-├── index.css               - Tailwind CSS imports
-└── main.jsx                - React entry point
+yg-tech-landing/
+├── frontend/               📱 React App (Vite + Tailwind CSS 4)
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx          - Sticky navigation with mobile menu
+│   │   │   ├── Hero.jsx            - Gradient hero with animated elements
+│   │   │   ├── Services.jsx        - Modern service cards with hover effects
+│   │   │   ├── Products.jsx        - Product showcase with pricing
+│   │   │   ├── PisoWifi.jsx        - Package comparison cards
+│   │   │   ├── WhyChooseUs.jsx     - Feature highlights
+│   │   │   ├── Testimonials.jsx    - Customer reviews
+│   │   │   ├── Location.jsx        - Store information and map
+│   │   │   ├── Contact.jsx         - Contact form with API integration
+│   │   │   ├── Footer.jsx          - Footer links and social media
+│   │   │   └── FloatingButtons.jsx - Fixed messenger/viber buttons
+│   │   ├── App.jsx                 - Main app component
+│   │   ├── index.css               - Tailwind CSS imports
+│   │   └── main.jsx                - React entry point
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── package.json
+│   └── .gitignore
+│
+├── backend/                🔧 Node.js API (Express + Nodemailer)
+│   ├── server.js           - Express server with email API
+│   ├── .env.example        - Environment variables template
+│   ├── package.json
+│   └── .gitignore
+│
+├── package.json            - Root package.json with workspace scripts
+├── README.md
+├── CLAUDE.md
+└── .gitignore
+```
+
+## Backend API Endpoints
+
+### Health Check
+```
+GET /api/health
+Response: { status: 'OK', message: 'Server is running' }
+```
+
+### Contact Form Submission
+```
+POST /api/contact
+Body: {
+  name: string (required)
+  phone: string (required)
+  email: string (optional)
+  service: string (optional)
+  message: string (required)
+}
+Response: { success: boolean, message: string }
+```
+
+## Environment Variables (Backend)
+
+Create `backend/.env` file:
+```env
+PORT=3001
+NODE_ENV=development
+FRONTEND_URL=http://localhost:5173
+
+# Email Configuration
+EMAIL_SERVICE=gmail
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASSWORD=your-app-password
+BUSINESS_EMAIL=your-business-email@gmail.com
+```
+
+## Running the Project
+
+### Install All Dependencies
+```bash
+npm run install:all
+```
+
+### Development (Both Frontend + Backend)
+```bash
+npm run dev
+```
+
+### Frontend Only
+```bash
+npm run frontend
+# or
+cd frontend && npm run dev
+```
+
+### Backend Only
+```bash
+npm run backend
+# or
+cd backend && npm run dev
+```
+
+### Build for Production
+```bash
+npm run build
 ```
 
 ## Modern Design Techniques Used
